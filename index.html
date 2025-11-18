@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SS Computer — Premium Tech Store</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1: #08060a;
+      --bg2: linear-gradient(135deg,#0f1724 0%, #0b1020 60%);
+      --glass: rgba(255,255,255,0.04);
+      --card: rgba(255,255,255,0.03);
+      --accent: #00fff7;
+      --accent-2: #7c3aed;
+      --muted: rgba(255,255,255,0.65);
+      --soft: rgba(255,255,255,0.06);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg2); color:#e9f5f7; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      -webkit-text-size-adjust:100%;
+      line-height:1.45;
+    }
+    a{color:var(--accent); text-decoration:none}
+    .container{max-width:1200px; margin:0 auto; padding:22px}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:60; backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.18));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .head-inner{display:flex; align-items:center; justify-content:space-between; gap:18px; padding:10px 22px; max-width:1200px; margin:0 auto;}
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      display:inline-grid; place-items:center; width:56px; height:56px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      color:var(--accent); font-weight:800; font-size:20px; text-shadow: 0 0 10px rgba(0,255,247,0.12);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    }
+    nav a{margin-left:18px; color:var(--muted); font-weight:600; font-size:15px}
+    nav a:hover{color:#fff}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1fr 480px; gap:28px; align-items:center; padding:40px 0}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:28px; border-radius:16px; box-shadow: 0 10px 40px rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.03)}
+    .hero h1{font-size:34px; margin:0 0 10px; color:var(--accent); text-shadow:0 6px 30px rgba(0,255,247,0.06)}
+    .hero p{color:var(--muted); margin-bottom:18px}
+    .search-row{display:flex; gap:10px; align-items:center}
+    .search-row input{flex:1; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.04); background:var(--soft); color:#fff}
+    .search-row button{padding:11px 16px; border-radius:10px; border:none; cursor:pointer; font-weight:700; background:linear-gradient(90deg,var(--accent), #7ef0ff); color:#022; box-shadow:0 6px 18px rgba(0,255,247,0.06)}
+
+    .hero-visual{position:relative; display:flex; gap:12px; flex-direction:column}
+    .hero-visual img{width:100%; border-radius:14px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.03)}
+    .category-links{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap}
+    .chip{padding:8px 12px; border-radius:999px; background:rgba(255,255,255,0.03); color:var(--muted); font-weight:600; cursor:pointer; border:1px solid rgba(255,255,255,0.02)}
+    .chip.active{background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#021; box-shadow: 0 8px 30px rgba(124,58,237,0.06);}
+
+    /* sliders (category carousels) */
+    .carousel-wrap{margin-top:20px}
+    .carousel{
+      display:flex; gap:14px; overflow:auto; scroll-snap-type:x mandatory; padding:10px 6px;
+      -webkit-overflow-scrolling:touch;
+    }
+    .carousel::-webkit-scrollbar{height:8px}
+    .carousel::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.06); border-radius:8px}
+    .slide{
+      min-width:280px; max-width:340px; scroll-snap-align:start;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px; padding:12px; border:1px solid rgba(255,255,255,0.03);
+      transition: transform .24s ease, box-shadow .24s ease;
+    }
+    .slide:hover{transform:translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,0.6)}
+    .slide img{width:100%; height:180px; object-fit:cover; border-radius:10px}
+    .slide h3{margin:10px 0 6px; color:var(--accent); font-size:16px}
+    .slide p{margin:0; color:var(--muted); font-size:13px}
+
+    /* Products section */
+    section{padding:36px 0}
+    .section-title{display:flex; align-items:center; gap:14px; margin-bottom:18px}
+    .section-title h2{margin:0; border-left:4px solid var(--accent); padding-left:12px; font-size:20px}
+    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px}
+
+    .product{
+      background:var(--card); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.03);
+      display:flex; flex-direction:column; gap:10px; transition:transform .22s, box-shadow .22s;
+    }
+    .product:hover{transform:translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,0.55)}
+    .product img{width:100%; height:160px; object-fit:cover; border-radius:10px}
+    .meta{display:flex; justify-content:space-between; align-items:center; gap:10px}
+    .meta h4{font-size:15px; margin:0; color:var(--accent)}
+    .meta small{color:var(--muted)}
+    .p-desc{color:var(--muted); font-size:13px; min-height:38px}
+    .p-actions{display:flex; gap:8px; margin-top:auto}
+    .btn{padding:8px 12px; border-radius:10px; font-weight:700; border:none; cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent), #7ef0ff); color:#012}
+    .btn-ghost{background:transparent; border:1px solid rgba(255,255,255,0.04); color:var(--muted)}
+
+    /* modal */
+    .modal-back{position:fixed; inset:0; display:none; place-items:center; background:rgba(0,0,0,0.5); z-index:80}
+    .modal{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); border-radius:12px; padding:18px; width:min(720px,94%); box-shadow:0 40px 100px rgba(0,0,0,0.7)}
+    .modal img{width:100%; height:360px; object-fit:cover; border-radius:8px}
+    .modal h3{margin:10px 0 6px; color:var(--accent)}
+    .modal p{color:var(--muted); margin:0 0 12px}
+
+    /* About / Contact */
+    .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+    .contact-form{display:flex; flex-direction:column; gap:12px; max-width:520px}
+    input, textarea{padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.04); background:rgba(255,255,255,0.02); color:#fff}
+    textarea{min-height:140px; resize:vertical}
+
+    footer{padding:22px 0; text-align:center; color:rgba(255,255,255,0.6); border-top:1px solid rgba(255,255,255,0.02)}
+
+    /* responsiveness */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; padding:22px 0}
+      .hero-visual img{height:240px; object-fit:cover}
+      .hero-visual{order:-1}
+      .about-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="head-inner">
+      <div class="brand">
+        <div class="logo">SS</div>
+        <div style="line-height:1">
+          <div style="font-weight:800">SS Computer</div>
+          <div style="font-size:12px; color:var(--muted)">Laptops • Mobiles • Accessories</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-card">
+        <h1>Premium Tech — Curated for You</h1>
+        <p>Explore Apple premium, RGB gaming gear, and modern office tech — all in one place. Click categories below or search quickly.</p>
+
+        <div class="search-row" style="margin-bottom:12px">
+          <input id="mainSearch" placeholder="Search products, e.g. iPhone, gaming mouse..." />
+          <button id="mainSearchBtn">Search</button>
+        </div>
+
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap">
+          <div class="chip active" data-cat="all">All Categories</div>
+          <div class="chip" data-cat="apple">Apple Premium</div>
+          <div class="chip" data-cat="gaming">Gaming Neon</div>
+          <div class="chip" data-cat="office">Modern Office</div>
+          <div class="chip" data-cat="accessories">Accessories</div>
+        </div>
+
+        <!-- category carousels -->
+        <div class="carousel-wrap">
+
+          <div style="margin-top:14px">
+            <div style="display:flex; align-items:center; justify-content:space-between">
+              <strong style="color:var(--muted)">Apple Premium Picks</strong>
+              <small style="color:var(--muted)">High-end, clean product shots</small>
+            </div>
+            <div class="carousel" id="carousel-apple">
+              <!-- slides injected by JS -->
+            </div>
+          </div>
+
+          <div style="margin-top:18px">
+            <div style="display:flex; align-items:center; justify-content:space-between">
+              <strong style="color:var(--muted)">Gaming Neon Highlights</strong>
+              <small style="color:var(--muted)">RGB, bold & dramatic</small>
+            </div>
+            <div class="carousel" id="carousel-gaming">
+              <!-- slides injected by JS -->
+            </div>
+          </div>
+
+          <div style="margin-top:18px">
+            <div style="display:flex; align-items:center; justify-content:space-between">
+              <strong style="color:var(--muted)">Modern Office Essentials</strong>
+              <small style="color:var(--muted)">Minimal, productive setups</small>
+            </div>
+            <div class="carousel" id="carousel-office">
+              <!-- slides injected by JS -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3b3c6?q=80&w=1600&auto=format&fit=crop" alt="hero visual">
+        <div style="display:flex; gap:12px; align-items:center">
+          <div style="flex:1; background:var(--soft); padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.03)">
+            <div style="font-weight:700; color:var(--accent)">Special Offer</div>
+            <div style="color:var(--muted); margin-top:6px; font-size:13px">Get exclusive bundles on selected Apple laptops & accessories.</div>
+          </div>
+          <div style="width:120px; text-align:center; padding:10px; border-radius:12px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#012; font-weight:800">
+            New Arrivals
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products">
+      <div class="section-title">
+        <h2>Products - All Categories</h2>
+        <div style="margin-left:auto; color:var(--muted)"><small id="product-count">0 items</small></div>
+      </div>
+
+      <div style="margin-bottom:12px; display:flex; gap:8px; align-items:center; flex-wrap:wrap">
+        <button class="chip" data-filter="all">Show All</button>
+        <button class="chip" data-filter="apple">Apple</button>
+        <button class="chip" data-filter="gaming">Gaming</button>
+        <button class="chip" data-filter="office">Office</button>
+        <button class="chip" data-filter="accessories">Accessories</button>
+      </div>
+
+      <div class="grid" id="productGrid">
+        <!-- product cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-title">
+        <h2>About SS Computer</h2>
+      </div>
+
+      <div class="about-grid" style="gap:16px; align-items:start">
+        <div style="background:var(--card); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03)">
+          <h3 style="color:var(--accent); margin:0 0 8px">Who We Are</h3>
+          <p style="color:var(--muted)">SS Computer is a local premium tech store focused on quality devices and trusted customer service. We curate Apple premium devices, high-performance gaming gear, and modern office hardware for professionals.</p>
+
+          <div style="display:flex; gap:12px; margin-top:12px; flex-wrap:wrap">
+            <div style="flex:1; min-width:140px; background:var(--soft); padding:12px; border-radius:10px; text-align:center">
+              <div style="font-weight:800; color:var(--accent)">20+</div>
+              <div style="color:var(--muted); font-size:13px">Brands</div>
+            </div>
+            <div style="flex:1; min-width:140px; background:var(--soft); padding:12px; border-radius:10px; text-align:center">
+              <div style="font-weight:800; color:var(--accent)">500+</div>
+              <div style="color:var(--muted); font-size:13px">Products</div>
+            </div>
+            <div style="flex:1; min-width:140px; background:var(--soft); padding:12px; border-radius:10px; text-align:center">
+              <div style="font-weight:800; color:var(--accent)">10 yrs</div>
+              <div style="color:var(--muted); font-size:13px">Experience</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02)); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03)">
+          <h3 style="color:var(--accent); margin:0 0 8px">Our Mission</h3>
+          <p style="color:var(--muted)">To bring authentic, high-quality tech to our customers with professional after-sales support. We believe in transparency, product knowledge, and long-term relationships.</p>
+
+          <div style="margin-top:12px">
+            <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=1200&auto=format&fit=crop" alt="team" style="width:100%; border-radius:10px; border:1px solid rgba(255,255,255,0.03)">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-title">
+        <h2>Contact Us</h2>
+      </div>
+
+      <div style="display:flex; gap:18px; flex-wrap:wrap">
+        <div class="contact-form" style="flex:1">
+          <input id="cname" placeholder="Your Name" required>
+          <input id="cemail" placeholder="Email or WhatsApp number" required>
+          <textarea id="cmessage" placeholder="Tell us what you need..."></textarea>
+          <div style="display:flex; gap:8px">
+            <button id="contactSend" class="btn btn-primary">Send Message</button>
+            <button id="openWhats" class="btn btn-ghost">Open WhatsApp</button>
+          </div>
+        </div>
+
+        <div style="min-width:260px; background:var(--card); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.03)">
+          <h4 style="color:var(--accent); margin:0 0 8px">Reach Us</h4>
+          <p style="color:var(--muted); margin:0 0 8px"><strong>Phone:</strong> +92 321 3000174</p>
+          <p style="color:var(--muted); margin:0 0 8px"><strong>WhatsApp:</strong> +92 321 3000174</p>
+          <p style="color:var(--muted); margin:0 0 8px"><strong>Address:</strong> Opposite Market, near Alnoor Fabric's, Lahore Road Sheikhupura</p>
+
+          <div style="margin-top:10px">
+            <iframe style="width:100%; height:180px; border-radius:10px; border:1px solid rgba(255,255,255,0.03)" src="https://www.google.com/maps?q=Sheikhpura&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- modal for product -->
+  <div id="modalBack" class="modal-back" style="display:none; place-items:center">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div style="display:flex; gap:12px; align-items:center">
+        <div style="flex:1">
+          <img id="modalImg" src="" alt="product image">
+        </div>
+        <div style="flex:1; padding-left:6px">
+          <h3 id="modalTitle">Product Title</h3>
+          <p id="modalCat" style="color:var(--muted); margin:0 0 8px">Category</p>
+          <p id="modalDesc" style="color:var(--muted); font-size:14px">Description</p>
+          <div style="display:flex; gap:8px; margin-top:12px">
+            <button id="modalBuy" class="btn btn-primary">Buy Now</button>
+            <button id="modalClose" class="btn btn-ghost">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:12px">
+      <div>© <span id="year"></span> SS Computer</div>
+      <div style="color:var(--muted)">Made with ♥ — Premium tech & service</div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // ---------- Data: products (20+ items across 3 categories) ----------
+    const PRODUCTS = [
+      // Apple Premium (clean white shots)
+      {id:1, name:'MacBook Pro 14"', cat:'apple', img:'https://images.unsplash.com/photo-1541807084-5c52b6b3b3c6?q=80&w=1600&auto=format&fit=crop', price:'Rs. 439,999', desc:'M1 Pro chip, 14-inch Liquid Retina XDR display.'},
+      {id:2, name:'MacBook Air (M2)', cat:'apple', img:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1600&auto=format&fit=crop', price:'Rs. 249,999', desc:'Lightweight, fanless design, great battery.'},
+      {id:3, name:'iPhone 14 Pro', cat:'apple', img:'https://images.unsplash.com/photo-1553456558-aff63285bddc?q=80&w=1600&auto=format&fit=crop', price:'Rs. 239,999', desc:'Pro camera system with cinematic mode.'},
+      {id:4, name:'AirPods Pro 2', cat:'apple', img:'https://images.unsplash.com/photo-1657268706519-7f4c03d2a1a3?q=80&w=1600&auto=format&fit=crop', price:'Rs. 39,999', desc:'Active Noise Cancellation & Spatial Audio.'},
+      {id:5, name:'Apple Watch Series 8', cat:'apple', img:'https://images.unsplash.com/photo-1549924231-f129b911e442?q=80&w=1600&auto=format&fit=crop', price:'Rs. 69,999', desc:'Health & fitness tracking, always-on display.'},
+
+      // Gaming Neon (dark & RGB)
+      {id:6, name:'ASUS ROG Strix 17"', cat:'gaming', img:'https://images.unsplash.com/photo-1606112219348-204d7d8b94ee?q=80&w=1600&auto=format&fit=crop', price:'Rs. 329,999', desc:'High-refresh display + RTX GPU.'},
+      {id:7, name:'MSI Titan', cat:'gaming', img:'https://images.unsplash.com/photo-1603786994668-3b3e9b6e2b9b?q=80&w=1600&auto=format&fit=crop', price:'Rs. 449,999', desc:'Desktop-level power in a laptop.'},
+      {id:8, name:'Mechanical RGB Keyboard', cat:'gaming', img:'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1600&auto=format&fit=crop', price:'Rs. 7,999', desc:'Hot-swappable keys & customizable RGB.'},
+      {id:9, name:'Gaming Headset Pro', cat:'gaming', img:'https://images.unsplash.com/photo-1585386959984-a415522c9b6c?q=80&w=1600&auto=format&fit=crop', price:'Rs. 6,499', desc:'Surround audio with clear mic.'},
+      {id:10, name:'RGB Gaming Mouse', cat:'gaming', img:'https://images.unsplash.com/photo-1593642532973-d31b6557fa68?q=80&w=1600&auto=format&fit=crop', price:'Rs. 3,499', desc:'High DPI sensor & ergonomic grip.'},
+
+      // Modern Office (minimal)
+      {id:11, name:'Dell XPS 13', cat:'office', img:'https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop', price:'Rs. 199,999', desc:'Compact productivity laptop.'},
+      {id:12, name:'Surface Laptop 5', cat:'office', img:'https://images.unsplash.com/photo-1622001129723-6b8c7b8b8c6e?q=80&w=1600&auto=format&fit=crop', price:'Rs. 219,999', desc:'Sleek design for professionals.'},
+      {id:13, name:'Ergonomic Monitor 27"', cat:'office', img:'https://images.unsplash.com/photo-1587825140708-6b2d3e2a90b1?q=80&w=1600&auto=format&fit=crop', price:'Rs. 29,999', desc:'IPS panel, adjustable stand.'},
+      {id:14, name:'Wireless Office Headset', cat:'office', img:'https://images.unsplash.com/photo-1580894908361-7b4c180b98b8?q=80&w=1600&auto=format&fit=crop', price:'Rs. 4,499', desc:'Long battery life, clear calls.'},
+      {id:15, name:'Portable SSD 1TB', cat:'office', img:'https://images.unsplash.com/photo-1535223289827-42f1e9919769?q=80&w=1600&auto=format&fit=crop', price:'Rs. 6,999', desc:'Fast transfer, pocket-sized.'},
+
+      // Accessories / mixed
+      {id:16, name:'iPad Pro 11"', cat:'accessories', img:'https://images.unsplash.com/photo-1612831455549-3c6b3e2d9a9b?q=80&w=1600&auto=format&fit=crop', price:'Rs. 169,999', desc:'Powerful tablet for creators.'},
+      {id:17, name:'Bluetooth Speaker (Pro)', cat:'accessories', img:'https://images.unsplash.com/photo-1593642634367-d91a135587b5?q=80&w=1600&auto=format&fit=crop', price:'Rs. 5,499', desc:'Portable & powerful audio.'},
+      {id:18, name:'Laptop Stand (Aluminum)', cat:'accessories', img:'https://images.unsplash.com/photo-1527430253228-e93688616381?q=80&w=1600&auto=format&fit=crop', price:'Rs. 2,299', desc:'Ergonomic, cool aluminum build.'},
+      {id:19, name:'USB-C Hub (7-in-1)', cat:'accessories', img:'https://images.unsplash.com/photo-1587825140418-4cbf0ea9b5ad?q=80&w=1600&auto=format&fit=crop', price:'Rs. 2,999', desc:'Multiple ports for modern laptops.'},
+      {id:20, name:'Webcam 1080p', cat:'accessories', img:'https://images.unsplash.com/photo-1587825140708-6b2d3e2a90b1?q=80&w=1600&auto=format&fit=crop', price:'Rs. 3,199', desc:'Crisp video for meetings.'}
+    ];
+
+    // ---------- Helpers ----------
+    const byId = id => document.getElementById(id);
+    byId('year').textContent = new Date().getFullYear();
+
+    // ---------- Populate carousels ----------
+    function createSlideHTML(item){
+      const div = document.createElement('div');
+      div.className = 'slide';
+      div.innerHTML = `
+        <img loading="lazy" src="${item.img}" alt="${escapeHtml(item.name)}">
+        <h3>${escapeHtml(item.name)}</h3>
+        <p>${escapeHtml(item.price)}</p>
+      `;
+      div.addEventListener('click', ()=> openModal(item));
+      return div;
+    }
+
+    function populateCarousels(){
+      const appleWrap = byId('carousel-apple');
+      const gamingWrap = byId('carousel-gaming');
+      const officeWrap = byId('carousel-office');
+      appleWrap.innerHTML = ''; gamingWrap.innerHTML = ''; officeWrap.innerHTML = '';
+
+      PRODUCTS.filter(p => p.cat === 'apple').forEach(p => appleWrap.appendChild(createSlideHTML(p)));
+      PRODUCTS.filter(p => p.cat === 'gaming').forEach(p => gamingWrap.appendChild(createSlideHTML(p)));
+      PRODUCTS.filter(p => p.cat === 'office').forEach(p => officeWrap.appendChild(createSlideHTML(p)));
+    }
+
+    // ---------- Product grid ----------
+    const productGrid = byId('productGrid');
+    function renderProducts(list){
+      productGrid.innerHTML = '';
+      list.forEach(p => {
+        const el = document.createElement('div');
+        el.className = 'product';
+        el.innerHTML = `
+          <img loading="lazy" src="${p.img}" alt="${escapeHtml(p.name)}">
+          <div class="meta">
+            <h4>${escapeHtml(p.name)}</h4>
+            <small>${escapeHtml(p.price)}</small>
+          </div>
+          <div class="p-desc">${escapeHtml(p.desc)}</div>
+          <div class="p-actions">
+            <button class="btn btn-primary" data-id="${p.id}">View</button>
+            <button class="btn btn-ghost" data-cart="${p.id}">Add to Cart</button>
+          </div>
+        `;
+        productGrid.appendChild(el);
+      });
+
+      // update count
+      byId('product-count').textContent = `${list.length} items`;
+    }
+
+    // ---------- Modal ----------
+    const modalBack = byId('modalBack');
+    const modalImg = byId('modalImg');
+    const modalTitle = byId('modalTitle');
+    const modalDesc = byId('modalDesc');
+    const modalCat = byId('modalCat');
+
+    function openModal(item){
+      modalImg.src = item.img;
+      modalTitle.textContent = item.name;
+      modalDesc.textContent = item.desc + ' — ' + item.price;
+      modalCat.textContent = 'Category: ' + capitalize(item.cat);
+      modalBack.style.display = 'grid';
+    }
+    function closeModal(){ modalBack.style.display = 'none'; }
+
+    // close modal on background click or close button
+    modalBack.addEventListener('click', (e)=>{
+      if(e.target === modalBack) closeModal();
+    });
+    byId('modalClose').addEventListener('click', closeModal);
+    byId('modalBuy').addEventListener('click', ()=>{
+      alert('Redirecting to checkout (demo).');
+      closeModal();
+    });
+
+    // ---------- Search & filters ----------
+    function filterProductsByCat(cat){
+      if(cat === 'all') return PRODUCTS;
+      return PRODUCTS.filter(p => p.cat === cat);
+    }
+
+    function applySearch(q, list){
+      if(!q) return list;
+      q = q.trim().toLowerCase();
+      return list.filter(p => (p.name + ' ' + p.desc + ' ' + p.price).toLowerCase().includes(q));
+    }
+
+    // chips behavior
+    document.querySelectorAll('.chip[data-cat]').forEach(chip=>{
+      chip.addEventListener('click', ()=>{
+        document.querySelectorAll('.chip[data-cat]').forEach(c=>c.classList.remove('active'));
+        chip.classList.add('active');
+        const cat = chip.dataset.cat;
+        // show filtered grid too
+        if(cat === 'all') renderProducts(PRODUCTS);
+        else renderProducts(PRODUCTS.filter(p => p.cat === cat));
+        // scroll to products for easier access
+        if(cat !== 'all') document.getElementById('products').scrollIntoView({behavior:'smooth'});
+      });
+    });
+
+    // filter buttons on products top
+    document.querySelectorAll('[data-filter]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const f = btn.dataset.filter;
+        if(f === 'all') renderProducts(PRODUCTS);
+        else renderProducts(PRODUCTS.filter(p => p.cat === f));
+        window.scrollTo({top: document.getElementById('products').offsetTop - 80, behavior:'smooth'});
+      });
+    });
+
+    // search
+    byId('mainSearchBtn').addEventListener('click', ()=>{
+      const q = byId('mainSearch').value;
+      const res = applySearch(q, PRODUCTS);
+      renderProducts(res);
+      window.scrollTo({top: document.getElementById('products').offsetTop - 80, behavior:'smooth'});
+    });
+
+    byId('mainSearch').addEventListener('keyup', (e)=>{
+      if(e.key === 'Enter') byId('mainSearchBtn').click();
+    });
+
+    // product grid buttons (delegation)
+    productGrid.addEventListener('click', (e)=>{
+      const viewBtn = e.target.closest('button[data-id]');
+      if(viewBtn){
+        const id = Number(viewBtn.dataset.id);
+        const item = PRODUCTS.find(p => p.id === id);
+        if(item) openModal(item);
+      }
+      const cartBtn = e.target.closest('button[data-cart]');
+      if(cartBtn){
+        const id = Number(cartBtn.dataset.cart);
+        const item = PRODUCTS.find(p => p.id === id);
+        if(item){
+          // lightweight cart demo stored in localStorage
+          const cart = JSON.parse(localStorage.getItem('ss_cart') || '[]');
+          cart.push(item);
+          localStorage.setItem('ss_cart', JSON.stringify(cart));
+          alert(item.name + ' added to cart (demo).');
+        }
+      }
+    });
+
+    // contact form
+    byId('contactSend').addEventListener('click', ()=>{
+      const name = byId('cname').value.trim();
+      const email = byId('cemail').value.trim();
+      const msg = byId('cmessage').value.trim();
+      if(!name || !email || !msg){ alert('Please fill all fields.'); return; }
+      // demo — in production, send to backend via fetch
+      alert('Thanks ' + name + '! Your message has been received. We will contact you on ' + email + '.');
+      byId('cname').value = ''; byId('cemail').value=''; byId('cmessage').value='';
+    });
+
+    // open whatsapp
+    byId('openWhats').addEventListener('click', ()=>{
+      // opens WhatsApp web with prefilled message
+      const phone = '+923213000174';
+      const text = encodeURIComponent('Hello SS Computer, I want to inquire about products.');
+      window.open('https://wa.me/' + phone.replace(/\D/g,'') + '?text=' + text, '_blank');
+    });
+
+    // small utility
+    function capitalize(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+    function escapeHtml(text){ return String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+    // init
+    (function init(){
+      populateCarousels();
+      renderProducts(PRODUCTS);
+    })();
+
+    // Optional: lazy-ish behavior: pause carousel scroll when user hovers - default browser handles
+    // End script
+  </script>
+</body>
+</html>
